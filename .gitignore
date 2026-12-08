@@ -129,3 +129,21 @@ dist
 .yarn/install-state.gz
 .pnp.*
 /src/generated/prisma
+
+# Database Backups
+*.sql
+
+# Excel / CSV Data
+*.csv
+
+# Scratchpads & Local Testing Scripts
+scratch/
+scratch.js
+scratch_date.js
+test.js
+reset_test.js
+update_date.js
+update_date_2.js
+
+# Local Utility Scripts (opsional, tambahkan jika script ini memang khusus di lokal saja)
+src/scripts/

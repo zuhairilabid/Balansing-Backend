@@ -376,7 +376,13 @@ const requestPasswordReset = async (req, res) => {
 
     if (error) {
       console.error('Error requesting password reset:', error);
-      return res.status(500).json({ error: 'Terjadi kesalahan saat meminta reset password.' });
+      if (error.status === 429 || error.code === 'over_email_send_rate_limit') {
+        return res.status(429).json({ 
+          message: 'Permintaan terlalu cepat. Demi keamanan, silakan tunggu sekitar 30 detik sebelum mencoba meminta reset password lagi.',
+          error: 'Rate limit terlampaui. Silakan tunggu 30 detik.' 
+        });
+      }
+      return res.status(500).json({ message: 'Terjadi kesalahan saat meminta reset password.', error: 'Terjadi kesalahan saat meminta reset password.' });
     }
 
     res.status(200).json({ message: 'Jika email Anda terdaftar, tautan reset password telah dikirim ke email Anda.' });
